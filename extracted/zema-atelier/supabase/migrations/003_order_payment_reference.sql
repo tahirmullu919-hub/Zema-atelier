@@ -1,0 +1,6 @@
+ALTER TABLE public.orders
+  ADD COLUMN IF NOT EXISTS payment_reference VARCHAR(100);
+
+ALTER TABLE public.orders
+  ALTER COLUMN status SET DEFAULT 'PENDING_SELLER_CONFIRMATION',
+  ALTER COLUMN commission_rate SET DEFAULT 0;
