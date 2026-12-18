@@ -23,7 +23,6 @@ Next.js 14 + Supabase marketplace for Ethiopian traditional fashion.
 Set these environment variables in Vercel (and in `.env.local` for local development):
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` (server-only; never prefix with `NEXT_PUBLIC_`, never expose it in browser code or commit its real value). The API uses it only after checking the signed-in user and seller ownership.
 
 ## Notes
 Seller payment details are public on the corresponding product listing because buyers need them to pay the seller. Never put service-role keys or private credentials in `NEXT_PUBLIC_` variables.
