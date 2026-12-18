@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createServerSupabase, createServiceRoleSupabase } from "@/lib/supabase/server";
+import { createServerSupabase } from "@/lib/supabase/server";
 
 const statusSchema = z.object({
   status: z.enum(["CONFIRMED_BY_SELLER", "IN_TAILORING", "OUT_FOR_DELIVERY", "COMPLETED", "REJECTED"]),
@@ -32,8 +32,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     return NextResponse.json({ error: "That order status transition is not allowed" }, { status: 409 });
   }
 
-  const admin = createServiceRoleSupabase();
-  const { data: updated, error } = await admin.from("orders")
+  const { data: updated, error } = await supabase.from("orders")
     .update({ status: parsed.data.status, updated_at: new Date().toISOString() })
     .eq("id", params.id).select().single();
   if (error) return NextResponse.json({ error: "Could not update order" }, { status: 400 });
