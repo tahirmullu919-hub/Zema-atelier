@@ -12,12 +12,18 @@ Next.js 14 + Supabase marketplace for Ethiopian traditional fashion.
 ## Setup
 1. Create a Supabase project and run `supabase/migrations/001_init_schema.sql`.
 2. Run `supabase/migrations/002_direct_seller_marketplace.sql`.
-3. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Install dependencies and run `npm run dev`.
-5. Deploy the repository to Vercel with the same public Supabase environment variables.
+3. Run `supabase/migrations/003_order_payment_reference.sql`.
+4. Run `supabase/migrations/004_production_security_hardening.sql`.
+5. Set the Vercel environment variables listed below.
+6. Configure the Supabase environment variables listed below.
+7. Install dependencies and run `npm run dev`.
+8. Deploy the repository to Vercel.
 
 ## Environment
-Copy `.env.example` to `.env.local` and set the Supabase URL and publishable/anon key.
+Set these environment variables in Vercel (and in `.env.local` for local development):
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only; never prefix with `NEXT_PUBLIC_`, never expose it in browser code or commit its real value). The API uses it only after checking the signed-in user and seller ownership.
 
 ## Notes
 Seller payment details are public on the corresponding product listing because buyers need them to pay the seller. Never put service-role keys or private credentials in `NEXT_PUBLIC_` variables.
