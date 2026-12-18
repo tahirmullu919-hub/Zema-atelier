@@ -38,7 +38,8 @@ GRANT SELECT, INSERT ON public.custom_measurements TO authenticated;
 CREATE OR REPLACE FUNCTION public.enforce_direct_seller_order()
 RETURNS TRIGGER
 LANGUAGE plpgsql
-AS $$
+SET search_path = ''
+AS $
 DECLARE
   v_seller_id UUID;
   v_price INTEGER;
