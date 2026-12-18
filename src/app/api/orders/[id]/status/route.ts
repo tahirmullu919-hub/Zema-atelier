@@ -35,7 +35,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   const { data: updated, error } = await supabase.from("orders")
     .update({ status: parsed.data.status, updated_at: new Date().toISOString() })
-    .eq("id", params.id).select().single();
+    .eq("id", id).select().single();
   if (error) return NextResponse.json({ error: "Could not update order" }, { status: 400 });
   return NextResponse.json({ order: updated });
 }
