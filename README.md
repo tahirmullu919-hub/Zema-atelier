@@ -25,4 +25,4 @@ Set these environment variables in Vercel (and in `.env.local` for local develop
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
 ## Notes
-Seller payment details are public on the corresponding product listing because buyers need them to pay the seller. Never put service-role keys or private credentials in `NEXT_PUBLIC_` variables.
+Seller payment details are public on the corresponding product listing because buyers need them to pay the seller. The application uses the publishable/anon key with Supabase Row Level Security; do not add service-role keys to the frontend.
