@@ -14,8 +14,8 @@ Next.js 14 + Supabase marketplace for Ethiopian traditional fashion.
 2. Run `supabase/migrations/002_direct_seller_marketplace.sql`.
 3. Run `supabase/migrations/003_order_payment_reference.sql`.
 4. Run `supabase/migrations/004_production_security_hardening.sql`.
-5. Set the Vercel environment variables listed below.
-6. Configure the Supabase environment variables listed below.
+5. Run `supabase/migrations/005_restrict_public_seller_profile_columns.sql`.
+6. Set the Vercel environment variables listed below.
 7. Install dependencies and run `npm run dev`.
 8. Deploy the repository to Vercel.
 
