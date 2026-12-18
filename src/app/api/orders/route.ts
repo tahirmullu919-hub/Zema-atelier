@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createServerSupabase, createServiceRoleSupabase } from "@/lib/supabase/server";
+import { createServerSupabase } from "@/lib/supabase/server";
 
 const createOrderSchema = z.object({
   product_id: z.string().uuid(),
@@ -56,8 +56,7 @@ export async function POST(req: Request) {
 
   const totalEtb = product.price_etb + product.delivery_fee_etb;
   const orderCode = `ZM-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-  const admin = createServiceRoleSupabase();
-  const { data: order, error: ordErr } = await admin.from("orders").insert({
+  const { data: order, error: ordErr } = await supabase.from("orders").insert({
     order_code: orderCode,
     customer_id: user.id,
     seller_id: product.seller_id,
@@ -76,7 +75,7 @@ export async function POST(req: Request) {
   if (ordErr || !order) return NextResponse.json({ error: "Order could not be created" }, { status: 400 });
 
   if (body.size_type === "custom" && body.custom_measurements) {
-    const { error } = await admin.from("custom_measurements").insert({ order_id: order.id, ...body.custom_measurements });
+    const { error } = await supabase.from("custom_measurements").insert({ order_id: order.id, ...body.custom_measurements });
     if (error) return NextResponse.json({ error: "Order saved, but measurements could not be saved" }, { status: 400 });
   }
 
