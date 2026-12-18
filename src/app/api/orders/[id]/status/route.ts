@@ -6,7 +6,8 @@ const statusSchema = z.object({
   status: z.enum(["CONFIRMED_BY_SELLER", "IN_TAILORING", "OUT_FOR_DELIVERY", "COMPLETED", "REJECTED"]),
 });
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,7 +19,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   if (!seller) return NextResponse.json({ error: "Seller account required" }, { status: 403 });
 
   const { data: order } = await supabase.from("orders")
-    .select("id, seller_id, status").eq("id", params.id).single();
+    .select("id, seller_id, status").eq("id", id).single();
   if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
   if (order.seller_id !== seller.id) return NextResponse.json({ error: "You can only update your own orders" }, { status: 403 });
 
